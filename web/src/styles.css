@@ -1,0 +1,557 @@
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --border: #dfe3e8;
+  --text: #1c2430;
+  --muted: #5d6b7a;
+  --accent: #2f5bd7;
+  --accent-soft: #e8edfc;
+  --danger: #b3261e;
+  --danger-soft: #fdecea;
+  --success: #1f7a4d;
+  --success-soft: #e7f5ed;
+  --radius: 8px;
+  --shadow: 0 1px 2px rgba(20, 30, 45, 0.06), 0 4px 12px rgba(20, 30, 45, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin: 0 0 0.25rem;
+}
+
+p {
+  margin: 0.25rem 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.app-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* The room palette, reused as the product mark. */
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 9px;
+  background: conic-gradient(
+    from 210deg,
+    #2f5bd7,
+    #0b7569,
+    #9a5a00,
+    #a62f63,
+    #5a42b5,
+    #2f5bd7
+  );
+  box-shadow: inset 0 0 0 4px var(--surface);
+}
+
+.utc-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+}
+
+.toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+.day-label {
+  align-self: center;
+  font-weight: 600;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 1rem;
+  align-items: start;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ---------- forms ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.field.inline {
+  margin-bottom: 0;
+}
+
+.field-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.field-row .field {
+  flex: 1;
+  min-width: 0;
+}
+
+label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+input,
+select {
+  font: inherit;
+  color: inherit;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  min-width: 0;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input[aria-invalid='true'],
+select[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 0.82rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #f0f2f5;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  width: 100%;
+  font-weight: 600;
+}
+
+button.primary:hover:not(:disabled) {
+  background: #2449b4;
+}
+
+button.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+  font-weight: 600;
+}
+
+button.link {
+  background: none;
+  border: none;
+  color: var(--accent);
+  padding: 0 0.25rem;
+  text-align: left;
+  text-decoration: underline;
+}
+
+/* ---------- notices ---------- */
+
+.live-region:empty {
+  display: none;
+}
+
+.notice {
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+}
+
+.notice-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid #f3c7c3;
+}
+
+.notice-success {
+  background: var(--success-soft);
+  color: var(--success);
+  border: 1px solid #c3e4d2;
+}
+
+.notice-empty {
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px dashed var(--border);
+}
+
+/* ---------- schedule ---------- */
+
+.schedule-scroll {
+  overflow-x: auto;
+}
+
+/* Twelve business hours need room to stay readable; narrower screens scroll. */
+.schedule-grid {
+  min-width: 960px;
+}
+
+.schedule-hours {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 160px;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.schedule-hour {
+  flex: 1;
+  text-align: left;
+}
+
+.schedule-hour:last-child {
+  flex: 0;
+  white-space: nowrap;
+}
+
+.schedule-row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border);
+}
+
+.schedule-row:last-child {
+  border-bottom: none;
+}
+
+.schedule-room {
+  width: 160px;
+  flex: 0 0 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.6rem 0.75rem 0.6rem 0;
+}
+
+.room-name {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Rooms are colour-coded. The dot is decorative: the room is always named
+   in text beside it, so nothing depends on telling the hues apart. */
+.room-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: var(--room-accent, var(--accent));
+}
+
+.amenities {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.schedule-track {
+  position: relative;
+  flex: 1;
+  min-height: 64px;
+  background: repeating-linear-gradient(
+    to right,
+    transparent,
+    transparent calc(100% / 12 - 1px),
+    var(--border) calc(100% / 12 - 1px),
+    var(--border) calc(100% / 12)
+  );
+  border-left: 1px solid var(--border);
+}
+
+.track-line {
+  display: none;
+}
+
+.track-empty {
+  position: absolute;
+  top: 50%;
+  left: 0.6rem;
+  transform: translateY(-50%);
+}
+
+.booking {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 0.25rem 0.4rem;
+  background: var(--room-tint, var(--accent-soft));
+  border: 1px solid var(--room-border, #b8c7f2);
+  border-left: 3px solid var(--room-accent, var(--accent));
+  border-radius: 4px;
+  text-align: left;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  transition: filter 0.12s ease;
+}
+
+.booking:hover {
+  filter: brightness(0.96);
+}
+
+.booking-title {
+  font-weight: 600;
+  color: var(--room-accent, var(--accent));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.booking-time {
+  color: var(--muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.schedule-list {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.schedule-list summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.schedule-list ul {
+  margin: 0.5rem 0 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.schedule-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-bottom: 0.25rem;
+}
+
+.schedule-list .room-dot {
+  margin-top: 0.45em;
+}
+
+.skeleton-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.skeleton {
+  height: 48px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #eef0f3 25%, #e3e6ea 50%, #eef0f3 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- availability results ---------- */
+
+.results {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.results li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--room-border, var(--border));
+  border-left: 3px solid var(--room-accent, var(--accent));
+  border-radius: 6px;
+  background: var(--room-tint, transparent);
+}
+
+.results .room-name {
+  color: var(--room-accent, inherit);
+}
+
+/* The room's details wrap; the action never does. */
+.results li > div {
+  min-width: 0;
+}
+
+.results li button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  background: var(--surface);
+}
+
+.results .muted {
+  display: block;
+}
+
+/* ---------- dialog ---------- */
+
+.dialog {
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--room-accent, var(--accent));
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(20, 30, 45, 0.2);
+  padding: 1.25rem;
+  max-width: 420px;
+  width: calc(100% - 2rem);
+  color: var(--text);
+}
+
+.dialog::backdrop {
+  background: rgba(20, 30, 45, 0.45);
+}
+
+.booking-details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+}
+
+.booking-details dt {
+  color: var(--muted);
+}
+
+.booking-details dd {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.app-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

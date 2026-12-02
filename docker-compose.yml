@@ -1,0 +1,50 @@
+# Fixes the Compose project name so containers, networks and volumes are named
+# after the project rather than whatever the checkout directory is called.
+name: meeting-room
+
+services:
+  db:
+    container_name: meeting-room-db
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-booking}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-booking}
+      POSTGRES_DB: ${POSTGRES_DB:-booking}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      # The API container waits on this so migrations never run against a half-started server.
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-booking} -d ${POSTGRES_DB:-booking}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    container_name: meeting-room-api
+    build:
+      context: ./server
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-booking}:${POSTGRES_PASSWORD:-booking}@db:5432/${POSTGRES_DB:-booking}
+      PORT: 4000
+      CORS_ORIGIN: http://localhost:${WEB_PORT:-5173}
+    ports:
+      - "${API_PORT:-4000}:4000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    container_name: meeting-room-web
+    build:
+      context: ./web
+      args:
+        VITE_API_BASE_URL: http://localhost:${API_PORT:-4000}
+    ports:
+      - "${WEB_PORT:-5173}:80"
+    depends_on:
+      - api
+
+volumes:
+  db-data:
